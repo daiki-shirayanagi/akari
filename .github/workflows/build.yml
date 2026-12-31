@@ -47,6 +47,14 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: akari
-      - run: gh release create "$GITHUB_REF_NAME" akari.apk --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+      - name: ReleaseにAPKを置く
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # GitHubの画面からReleaseごとタグを作った場合は、そこへAPKを足す
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" akari.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" akari.apk --title "$GITHUB_REF_NAME" --generate-notes
+          fi

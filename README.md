@@ -18,6 +18,6 @@ ANDROID_HOME=/path/to/sdk ./build.sh
 
 ## GitHub Actions
 
-`main` へのpushごとにAPKをビルドし、実行結果のArtifactsに `akari` として置きます。`v1.1` のようなタグをpushすると、ReleasesにAPKを公開します。
+`main` へのpushごとにAPKをビルドし、実行結果のArtifactsに `akari` として置きます。`v1.1` のようなタグをpushするか、GitHubの画面でそのタグのReleaseを作ると、ReleasesにAPKを公開します。
 
 毎回同じ鍵で署名するには、`base64 -w0 key.jks` の出力を、Secret `KEYSTORE_BASE64` に登録します。未登録のときは使い捨ての鍵で署名し、タグのビルドは失敗します。
